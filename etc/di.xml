@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="KramKit\Checkout\Model\HostedMethods">
+        <arguments>
+            <argument name="guidancePaths" xsi:type="array">
+                <item name="worldline" xsi:type="string">kramkit_checkout/payment_guidance/worldline</item>
+            </argument>
+            <argument name="continuations" xsi:type="array">
+                <item name="worldline" xsi:type="object">KramKit\CheckoutWorldline\Model\WorldlineContinuation\Proxy</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutWorldline\Model\WorldlineContinuation">
+        <arguments>
+            <argument name="hosted" xsi:type="object">Worldline\HostedCheckout\Api\RedirectManagementInterface\Proxy</argument>
+            <argument name="handoff" xsi:type="object">KramKit\CheckoutWorldline\Model\Handoff\Proxy</argument>
+            <argument name="carts" xsi:type="object">Magento\Quote\Api\CartRepositoryInterface\Proxy</argument>
+            <argument name="cartMutex" xsi:type="object">Magento\Quote\Model\CartMutexInterface\Proxy</argument>
+            <argument name="masks" xsi:type="object">Magento\Quote\Model\QuoteIdToMaskedQuoteIdInterface\Proxy</argument>
+        </arguments>
+    </type>
+</config>
