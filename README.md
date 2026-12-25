@@ -4,6 +4,14 @@ This optional module connects KramKit Checkout to the official Worldline Direct 
 
 The adapter uses the official Worldline Magento services. It adds no storefront scripts or payment fields, and starts the hosted session only when the shopper submits the order.
 
+## Install with Composer
+
+This release candidate is for staging and provider sandbox testing. From your staging Magento project root, install the exact candidate with Composer.
+
+```sh
+composer require 'kramkit/module-checkout-worldline:0.1.0-rc.1'
+```
+
 ## Requirements and installation
 
 Use Magento 2.4.7 or later within the 2.4 release line, PHP 8.2 or later within the 8.x release line, and KramKit Checkout 0.6.2 or a later 0.6 release. The official extension contract was checked against Hosted Checkout 1.63.0 and Payment Core 2.62.0. Optional single buttons were checked against Redirect Payment 1.62.0.
